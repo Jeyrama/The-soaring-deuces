@@ -46,3 +46,6 @@ Example:
 
   return [1,1,1,3,4,4,4,3,4,3,4]
 */
+
+
+// Solution
