@@ -67,3 +67,5 @@ function simulate(group, steps, stan, ollie) {
   }
   return group
 }
+
+// or
