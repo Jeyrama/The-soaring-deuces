@@ -49,3 +49,21 @@ Example:
 
 
 // Solution
+
+const cmp=(a,b)=>(a>b)-(a<b)
+
+function simulate(group, steps, stan, ollie) {
+  
+  const adapt=(v,i)=>{
+    if(i==stan || i==ollie) return v
+    const l = group[i-1] ?? group[i+1]
+    const r = group[i+1] ?? group[i-1]
+    if(l==r) return l
+    const dv  = cmp(l+r>>1,v) || cmp(Math.max(l,r), v)
+    return v+dv
+  }  
+  while(steps-->0){
+    group = group.map(adapt)
+  }
+  return group
+}
