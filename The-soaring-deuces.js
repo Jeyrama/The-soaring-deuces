@@ -51,9 +51,7 @@ Example:
 // Solution
 
 const cmp=(a,b)=>(a>b)-(a<b)
-
 function simulate(group, steps, stan, ollie) {
-  
   const adapt=(v,i)=>{
     if(i==stan || i==ollie) return v
     const l = group[i-1] ?? group[i+1]
@@ -69,3 +67,19 @@ function simulate(group, steps, stan, ollie) {
 }
 
 // or
+
+const simulate = (initial, steps, ...guys) => {
+  let legion = [...initial];
+  while (steps--) {
+    legion = legion.map((cad, idx) => {
+      if (guys.includes(idx)) return cad;
+      
+      const [left, right] = [-1, 1].map(offset => legion[idx + offset]);
+      return left === right || !(left + right + 1)
+               ? left ?? right
+               : cad + Math.sign((left + right >> 1) - cad || 1);
+    });
+  }
+  
+  return legion;
+}
